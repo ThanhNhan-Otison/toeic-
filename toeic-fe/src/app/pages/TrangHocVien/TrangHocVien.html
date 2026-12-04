@@ -1,0 +1,100 @@
+<section class="container trang-ca-nhan">
+
+    <h2>Kiểm tra xác thực và phân quyền</h2>
+
+    <div class="nhom-nut">
+
+        <button class="btn btn-primary" (click)="kiemTraHocVien()">
+
+            Kiểm tra API học viên
+
+        </button>
+
+        <button class="btn btn-outline" (click)="kiemTraAdmin()">
+
+            Kiểm tra API ADMIN
+
+        </button>
+
+    </div>
+
+    <p>{{ ketQua() }}</p>
+    <h1>
+        Xin chào, {{ xacThucService.nguoiDung()?.hoTen }}
+    </h1>
+
+    <p>
+        Chào mừng bạn đến với không gian học tập TOEIC.
+    </p>
+
+    <h2>Chức năng học tập</h2>
+
+    <div class="danh-sach-chuc-nang">
+
+        <article class="chuc-nang-card">
+
+            <div class="so-thu-tu">01</div>
+
+            <h3>Học từ vựng bằng Flashcard</h3>
+
+            <p>Học từ vựng tiếng Anh theo chủ đề.</p>
+
+            <a routerLink="/hoc-vien/flashcard" class="btn btn-primary">
+
+                Bắt đầu học
+
+            </a>
+
+        </article>
+
+        <article class="chuc-nang-card">
+
+            <div class="so-thu-tu">02</div>
+
+            <h3>Luyện thi theo đề có sẵn</h3>
+
+            <p>Luyện tập với các đề thi TOEIC.</p>
+
+        </article>
+
+        <article class="chuc-nang-card">
+
+            <div class="so-thu-tu">03</div>
+
+            <h3>Luyện thi ngẫu nhiên</h3>
+
+            <p>Luyện tập với ngân hàng câu hỏi.</p>
+
+        </article>
+
+        <article class="chuc-nang-card">
+
+            <div class="so-thu-tu">04</div>
+
+            <h3>Lịch sử luyện thi</h3>
+
+            <p>Xem lại kết quả các lần làm bài.</p>
+
+        </article>
+
+        <div class="chuc-nang-card">
+
+            <h3>Thông tin cá nhân</h3>
+
+            <p>
+                Xem và cập nhật thông tin tài khoản,
+                thay đổi mật khẩu.
+            </p>
+
+            <a routerLink="/hoc-vien/thong-tin-ca-nhan" class="btn btn-primary">
+
+                Quản lý thông tin
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</section>

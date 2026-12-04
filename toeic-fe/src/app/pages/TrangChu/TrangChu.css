@@ -1,0 +1,82 @@
+.hero {
+  background: #eff6ff;
+  padding: 75px 0;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  color: #172554;
+  margin: 20px 0;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.hero-card {
+  background: white;
+  border: 1px solid #dbeafe;
+  border-radius: 20px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+}
+
+.hero-card h3 {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.diem-toeic {
+  font-size: 72px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.hero-card p {
+  color: #64748b;
+}
+
+.ky-nang {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.ky-nang span {
+  flex: 1;
+  padding: 15px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+.hero-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+.hero-text h1 {
+    font-size: 36px;
+  }
+}

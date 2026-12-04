@@ -1,0 +1,215 @@
+<section class="container trang-flashcard">
+
+    <a
+        routerLink="/hoc-vien/flashcard"
+        class="lien-ket-quay-lai">
+
+        ← Quay lại danh sách chủ đề
+
+    </a>
+
+    <div class="tieu-de-flashcard">
+
+        <h1>Học từ vựng {{ tenChuDe() }}</h1>
+
+        <p>
+            Lật thẻ để xem nghĩa và ví dụ
+            của từ vựng.
+        </p>
+
+    </div>
+
+
+    @if (dangTai()) {
+
+        <p>Đang tải từ vựng...</p>
+
+    } @else if (thongBao()) {
+
+        <div class="thong-bao-flashcard">
+
+            <p>{{ thongBao() }}</p>
+
+            <a
+                routerLink="/hoc-vien/flashcard"
+                class="btn btn-primary">
+
+                Chọn chủ đề khác
+
+            </a>
+
+        </div>
+
+    } @else if (tuVungHienTai(); as tuVung) {
+
+        <div class="khu-vuc-hoc-tu-vung">
+
+            <div class="thong-tin-luot-hoc">
+
+                <span>
+                    Thẻ {{ viTriHienTai() + 1 }}
+                    / {{ tongSoTuVung() }}
+                </span>
+
+                <span>
+                    Thứ tự ngẫu nhiên
+                </span>
+
+            </div>
+
+
+            <div class="thanh-tien-do">
+
+                <div
+                    class="tien-do-hien-tai"
+                    [style.width.%]="tienDo()">
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="the-tu-vung"
+                [class.mat-sau]="daLatThe()"
+                (click)="latThe()">
+
+                @if (!daLatThe()) {
+
+                    <span class="nhan-mat-the">
+                        TỪ TIẾNG ANH
+                    </span>
+
+                    <span class="tu-tieng-anh">
+
+                        {{ tuVung.tuTiengAnh }}
+
+                    </span>
+
+                    <span class="phien-am">
+
+                        {{ tuVung.phienAm || '' }}
+
+                    </span>
+
+                } @else {
+
+                    <span class="nhan-mat-the">
+                        NGHĨA TIẾNG VIỆT
+                    </span>
+
+                    <span class="nghia-tieng-viet">
+
+                        {{ tuVung.nghiaTiengViet }}
+
+                    </span>
+
+                    <span class="vi-du">
+
+                        {{ tuVung.viDu || 'Chưa có ví dụ' }}
+
+                    </span>
+
+                }
+
+                <span class="huong-dan-lat-the">
+
+                    Nhấn vào thẻ để lật
+
+                </span>
+
+            </button>
+
+
+            <div class="dieu-khien-flashcard">
+
+                <button
+                    class="btn btn-outline"
+                    (click)="theTruoc()"
+                    [disabled]="viTriHienTai() === 0">
+
+                    ← Thẻ trước
+
+                </button>
+
+                <button
+                    class="btn btn-outline"
+                    (click)="latThe()">
+
+                    Lật thẻ
+
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    (click)="theTiepTheo()"
+                    [disabled]="
+                        viTriHienTai()
+                        === tongSoTuVung() - 1
+                    ">
+
+                    Tiếp theo →
+
+                </button>
+
+            </div>
+
+
+            @if (
+                viTriHienTai() === tongSoTuVung() - 1
+            ) {
+
+                <div class="hoan-thanh-flashcard">
+
+                    <h3>Bạn đã đến thẻ cuối cùng!</h3>
+
+                    <p>
+                        Bạn có thể bắt đầu lượt học mới
+                        hoặc chọn chủ đề khác.
+                    </p>
+
+                    <div class="nut-hoan-thanh">
+
+                        <button
+                            class="btn btn-primary"
+                            (click)="hocLai()">
+
+                            Học lại
+
+                        </button>
+
+                        <a
+                            routerLink="/hoc-vien/flashcard"
+                            class="btn btn-outline">
+
+                            Chọn chủ đề khác
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+
+    } @else {
+
+        <div class="thong-bao-flashcard">
+
+            <p>Chủ đề này chưa có từ vựng.</p>
+
+            <a
+                routerLink="/hoc-vien/flashcard"
+                class="btn btn-primary">
+
+                Chọn chủ đề khác
+
+            </a>
+
+        </div>
+
+    }
+
+</section>

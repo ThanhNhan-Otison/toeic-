@@ -1,0 +1,90 @@
+<header class="header">
+
+  <div class="container thanh-dieu-huong">
+
+    <a routerLink="/" class="logo">
+      TOEIC LEARN
+    </a>
+
+    <nav class="menu">
+
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: true}">
+        Trang chủ
+      </a>
+
+      @if (xacThucService.daDangNhap()) {
+
+        @if (xacThucService.layVaiTro() === 'ADMIN') {
+
+          <a routerLink="/quan-tri"
+             routerLinkActive="active">
+            Trang quản trị
+          </a>
+
+        } @else if (xacThucService.layVaiTro() === 'HOC_VIEN') {
+
+          <a routerLink="/hoc-vien"
+             routerLinkActive="active">
+            Trang học viên
+          </a>
+
+        }
+
+      } @else {
+
+        <a routerLink="/dang-nhap">
+          Học từ vựng
+        </a>
+
+        <a routerLink="/dang-nhap">
+          Luyện thi
+        </a>
+
+      }
+
+    </nav>
+
+    <div class="nhom-nut">
+
+      @if (xacThucService.daDangNhap()) {
+
+        <span class="ten-nguoi-dung">
+
+          {{ xacThucService.nguoiDung()?.hoTen }}
+
+        </span>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="dangXuat()">
+
+          Đăng xuất
+
+        </button>
+
+      } @else {
+
+        <a routerLink="/dang-nhap"
+           class="btn btn-outline">
+
+          Đăng nhập
+
+        </a>
+
+        <a routerLink="/dang-ky"
+           class="btn btn-primary">
+
+          Đăng ký
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</header>

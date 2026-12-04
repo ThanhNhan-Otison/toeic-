@@ -1,0 +1,88 @@
+<section class="trang-xac-thuc">
+
+    <div class="form-xac-thuc">
+
+        <h1>Đăng nhập</h1>
+
+        <p class="mo-ta">
+            Chào mừng bạn quay trở lại TOEIC LEARN
+        </p>
+
+        <form #formDangNhap="ngForm" (ngSubmit)="dangNhap()">
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input id="email" type="email" name="email" [(ngModel)]="email" #kiemTraEmail="ngModel"
+                    placeholder="Nhập địa chỉ email" autocomplete="username" required email>
+
+                @if (kiemTraEmail.invalid &&
+                kiemTraEmail.touched) {
+
+                <small class="loi">
+                    Vui lòng nhập email hợp lệ
+                </small>
+
+                }
+
+            </div>
+
+
+            <!-- Mật khẩu -->
+
+            <div class="form-group">
+
+                <label for="matKhau">Mật khẩu</label>
+
+                <input id="matKhau" type="password" name="matKhau" [(ngModel)]="matKhau" #kiemTraMatKhau="ngModel"
+                    placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+
+                @if (kiemTraMatKhau.invalid &&
+                kiemTraMatKhau.touched) {
+
+                <small class="loi">
+                    Vui lòng nhập mật khẩu
+                </small>
+
+                }
+
+            </div>
+
+
+            <!-- Thông báo -->
+
+            @if (thongBao()) {
+
+            <div class="thong-bao">
+                {{ thongBao() }}
+            </div>
+
+            }
+
+
+            <!-- Nút đăng nhập -->
+
+            <button type="submit" class="btn btn-primary btn-full" [disabled]="formDangNhap.invalid || dangXuLy()">
+
+                {{ dangXuLy() ? 'Đang đăng nhập...' : 'Đăng nhập' }}
+
+            </button>
+        </form>
+
+
+        <p class="chuyen-trang">
+
+            Chưa có tài khoản?
+
+            <a routerLink="/dang-ky">
+                Đăng ký
+            </a>
+
+        </p>
+
+    </div>
+
+</section>

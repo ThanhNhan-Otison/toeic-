@@ -1,0 +1,95 @@
+.bo-cuc-ca-nhan {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.menu-ca-nhan {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.anh-dai-dien {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 32px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-ca-nhan h3 {
+    color: #172554;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.menu-ca-nhan p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.menu-ca-nhan .trang-thai-tai-khoan {
+    color: #16a34a;
+    margin-bottom: 24px;
+}
+
+.nut-menu-ca-nhan {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.nut-menu-ca-nhan:hover {
+    background: #f1f5f9;
+}
+
+.nut-menu-ca-nhan.dang-chon {
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.quay-lai-ca-nhan {
+    display: block;
+    margin-top: 24px;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.noi-dung-ca-nhan {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.noi-dung-ca-nhan h2 {
+    margin: 0 0 24px;
+    color: #172554;
+    font-size: 24px;
+}
+
+.truong-du-lieu {
+    margin-bottom: 20px;
+}

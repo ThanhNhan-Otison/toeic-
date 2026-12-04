@@ -1,0 +1,104 @@
+<section class="container trang-flashcard">
+
+    <a routerLink="/hoc-vien"
+       class="lien-ket-quay-lai">
+        ← Quay lại trang học viên
+    </a>
+
+    <div class="tieu-de-flashcard">
+
+        <h1>Học từ vựng bằng Flashcard</h1>
+
+        <p>
+            Lựa chọn chủ đề từ vựng TOEIC
+            mà bạn muốn học.
+        </p>
+
+    </div>
+
+
+    @if (dangTai()) {
+
+        <p>Đang tải danh sách chủ đề...</p>
+
+    } @else if (thongBao()) {
+
+        <div class="thong-bao-flashcard">
+
+            <p>{{ thongBao() }}</p>
+
+            <button
+                class="btn btn-primary"
+                (click)="taiDanhSachChuDe()">
+
+                Thử lại
+
+            </button>
+
+        </div>
+
+    } @else {
+
+        <div class="danh-sach-chu-de">
+
+            @for (
+                chuDe of danhSachChuDe();
+                track chuDe.maChuDeTuVung
+            ) {
+
+                <div class="chu-de-card">
+
+                    <div class="bieu-tuong-chu-de">
+                        📚
+                    </div>
+
+                    <h2>{{ chuDe.tenChuDe }}</h2>
+
+                    <p>
+                        {{ chuDe.moTa || 'Chưa có mô tả' }}
+                    </p>
+
+                    <span class="so-luong-tu-vung">
+
+                        {{ chuDe.soTuVung }} từ vựng
+
+                    </span>
+
+                    @if (chuDe.soTuVung > 0) {
+
+                        <a
+                            class="btn btn-primary"
+                            [routerLink]="[
+                                '/hoc-vien/flashcard',
+                                chuDe.maChuDeTuVung
+                            ]">
+
+                            Bắt đầu học
+
+                        </a>
+
+                    } @else {
+
+                        <button
+                            class="btn btn-primary"
+                            disabled>
+
+                            Chưa có từ vựng
+
+                        </button>
+
+                    }
+
+                </div>
+
+            } @empty {
+
+                <p>Chưa có chủ đề từ vựng.</p>
+
+            }
+
+        </div>
+
+    }
+
+</section>

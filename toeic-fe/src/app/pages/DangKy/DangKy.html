@@ -1,0 +1,122 @@
+<section class="trang-xac-thuc">
+
+    <div class="form-xac-thuc">
+
+        <h1>Đăng ký tài khoản</h1>
+
+        <p class="mo-ta">
+            Bắt đầu hành trình chinh phục TOEIC
+        </p>
+
+        <form #formDangKy="ngForm" (ngSubmit)="dangKy()">
+
+            <!-- Họ và tên -->
+
+            <div class="form-group">
+
+                <label for="hoTen">Họ và tên</label>
+
+                <input id="hoTen" type="text" name="hoTen" [(ngModel)]="hoTen" #kiemTraHoTen="ngModel"
+                    placeholder="Nhập họ và tên" maxlength="100" required>
+
+                @if (kiemTraHoTen.invalid && kiemTraHoTen.touched) {
+                <small class="loi">
+                    Vui lòng nhập họ và tên
+                </small>
+                }
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input id="email" type="email" name="email" [(ngModel)]="email" #kiemTraEmail="ngModel"
+                    placeholder="Nhập địa chỉ email" maxlength="150" required email>
+
+                @if (kiemTraEmail.invalid && kiemTraEmail.touched) {
+                <small class="loi">
+                    Vui lòng nhập email hợp lệ
+                </small>
+                }
+
+            </div>
+
+
+            <!-- Mật khẩu -->
+
+            <div class="form-group">
+
+                <label for="matKhau">Mật khẩu</label>
+
+                <input id="matKhau" type="password" name="matKhau" [(ngModel)]="matKhau" #kiemTraMatKhau="ngModel"
+                    placeholder="Nhập mật khẩu" minlength="6" maxlength="72" required>
+
+                @if (kiemTraMatKhau.invalid && kiemTraMatKhau.touched) {
+                <small class="loi">
+                    Mật khẩu phải có từ 6 đến 72 ký tự
+                </small>
+                }
+
+            </div>
+
+
+            <!-- Xác nhận mật khẩu -->
+
+            <div class="form-group">
+
+                <label for="xacNhanMatKhau">
+                    Xác nhận mật khẩu
+                </label>
+
+                <input id="xacNhanMatKhau" type="password" name="xacNhanMatKhau" [(ngModel)]="xacNhanMatKhau"
+                    #kiemTraXacNhan="ngModel" placeholder="Nhập lại mật khẩu" required>
+
+                @if (kiemTraXacNhan.touched &&
+                matKhau !== xacNhanMatKhau) {
+                <small class="loi">
+                    Mật khẩu xác nhận không khớp
+                </small>
+                }
+
+            </div>
+
+
+            <!-- Thông báo -->
+
+            @if (thongBao()) {
+            <div class="thong-bao">
+                {{ thongBao() }}
+            </div>
+            }
+
+
+            <!-- Nút đăng ký -->
+
+            <button type="submit" class="btn btn-primary btn-full" [disabled]="formDangKy.invalid ||
+              matKhau !== xacNhanMatKhau ||
+              dangXuLy()">
+
+                {{ dangXuLy() ? 'Đang đăng ký...' : 'Đăng ký' }}
+
+            </button>
+
+        </form>
+
+
+        <p class="chuyen-trang">
+
+            Đã có tài khoản?
+
+            <a routerLink="/dang-nhap">
+                Đăng nhập
+            </a>
+
+        </p>
+
+    </div>
+
+</section>

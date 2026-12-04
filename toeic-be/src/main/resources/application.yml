@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: toeic-be
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/lvtn
+    username: root
+    password: ""
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+jwt:
+    secret: "VG9laWNMYXJuVmFuMjAyNlNlY3JldEtleUZvckpXVDEyMzQ="
+    expiration: 86400000
+server:
+  port: 8080

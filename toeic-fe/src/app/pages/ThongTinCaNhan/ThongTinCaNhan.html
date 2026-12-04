@@ -1,0 +1,344 @@
+<section class="container trang-ca-nhan">
+
+    <h1>Thông tin cá nhân</h1>
+
+    <p>
+        Quản lý thông tin và bảo mật tài khoản của bạn.
+    </p>
+
+    @if (dangTai()) {
+
+        <p>Đang tải thông tin cá nhân...</p>
+
+    } @else if (thongTin()) {
+
+        <div class="bo-cuc-ca-nhan">
+
+            <!-- Menu bên trái -->
+            <aside class="menu-ca-nhan">
+
+                <div class="anh-dai-dien">
+
+                    {{ thongTin()?.hoTen?.charAt(0) }}
+
+                </div>
+
+                <h3>{{ thongTin()?.hoTen }}</h3>
+
+                <p>Học viên</p>
+
+                <p class="trang-thai-tai-khoan">
+
+                    {{ thongTin()?.trangThai
+                        ? 'Đang hoạt động'
+                        : 'Đã bị khóa' }}
+
+                </p>
+
+                <button
+                    type="button"
+                    class="nut-menu-ca-nhan"
+                    [class.dang-chon]="tab() === 'thongTin'"
+                    (click)="chonTab('thongTin')">
+
+                    Thông tin tài khoản
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nut-menu-ca-nhan"
+                    [class.dang-chon]="tab() === 'matKhau'"
+                    (click)="chonTab('matKhau')">
+
+                    Đổi mật khẩu
+
+                </button>
+
+                <a
+                    routerLink="/hoc-vien"
+                    class="quay-lai-ca-nhan">
+
+                    ← Quay lại trang học viên
+
+                </a>
+
+            </aside>
+
+
+            <!-- Nội dung bên phải -->
+            <div class="noi-dung-ca-nhan">
+
+                @if (tab() === 'thongTin') {
+
+                    <h2>Cập nhật thông tin cá nhân</h2>
+
+                    <form
+                        #formThongTin="ngForm"
+                        (ngSubmit)="capNhatThongTin()">
+
+                        <div class="truong-du-lieu">
+
+                            <label for="hoTen">
+                                Họ và tên
+                            </label>
+
+                            <input
+                                id="hoTen"
+                                type="text"
+                                name="hoTen"
+                                [(ngModel)]="hoTen"
+                                #kiemTraHoTen="ngModel"
+                                required
+                                maxlength="100">
+
+                            @if (kiemTraHoTen.invalid
+                                && kiemTraHoTen.touched) {
+
+                                <small class="loi-du-lieu">
+
+                                    Họ tên không hợp lệ.
+
+                                </small>
+
+                            }
+
+                        </div>
+
+
+                        <div class="truong-du-lieu">
+
+                            <label for="email">Email</label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                [(ngModel)]="email"
+                                #kiemTraEmail="ngModel"
+                                required
+                                email
+                                maxlength="150">
+
+                            @if (kiemTraEmail.invalid
+                                && kiemTraEmail.touched) {
+
+                                <small class="loi-du-lieu">
+
+                                    Email không hợp lệ.
+
+                                </small>
+
+                            }
+
+                        </div>
+
+
+                        <div class="truong-du-lieu">
+
+                            <label>Vai trò</label>
+
+                            <input
+                                type="text"
+                                value="Học viên"
+                                readonly>
+
+                        </div>
+
+
+                        @if (emailDaThayDoi()) {
+
+                            <div class="truong-du-lieu">
+
+                                <label for="matKhauHienTai">
+
+                                    Mật khẩu hiện tại
+
+                                </label>
+
+                                <input
+                                    id="matKhauHienTai"
+                                    type="password"
+                                    name="matKhauHienTai"
+                                    [(ngModel)]="matKhauHienTai"
+                                    autocomplete="current-password"
+                                    placeholder="Nhập mật khẩu để đổi email"
+                                    required>
+
+                                <small class="ghi-chu-du-lieu">
+
+                                    Bạn cần xác nhận mật khẩu
+                                    khi thay đổi email.
+
+                                </small>
+
+                            </div>
+
+                        }
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            [disabled]="
+                                formThongTin.invalid
+                                || !hoTen.trim()
+                                || dangXuLy()
+                            ">
+
+                            {{ dangXuLy()
+                                ? 'Đang lưu...'
+                                : 'Lưu thay đổi' }}
+
+                        </button>
+
+                    </form>
+
+                } @else {
+
+                    <h2>Thay đổi mật khẩu</h2>
+
+                    <form
+                        #formMatKhau="ngForm"
+                        (ngSubmit)="doiMatKhau()">
+
+                        <div class="truong-du-lieu">
+
+                            <label for="matKhauCu">
+
+                                Mật khẩu cũ
+
+                            </label>
+
+                            <input
+                                id="matKhauCu"
+                                type="password"
+                                name="matKhauCu"
+                                [(ngModel)]="matKhauCu"
+                                autocomplete="current-password"
+                                required>
+
+                        </div>
+
+
+                        <div class="truong-du-lieu">
+
+                            <label for="matKhauMoi">
+
+                                Mật khẩu mới
+
+                            </label>
+
+                            <input
+                                id="matKhauMoi"
+                                type="password"
+                                name="matKhauMoi"
+                                [(ngModel)]="matKhauMoi"
+                                #kiemTraMatKhau="ngModel"
+                                autocomplete="new-password"
+                                required
+                                minlength="6"
+                                maxlength="72">
+
+                            @if (kiemTraMatKhau.invalid
+                                && kiemTraMatKhau.touched) {
+
+                                <small class="loi-du-lieu">
+
+                                    Mật khẩu phải có từ
+                                    6 đến 72 ký tự.
+
+                                </small>
+
+                            }
+
+                        </div>
+
+
+                        <div class="truong-du-lieu">
+
+                            <label for="xacNhanMatKhau">
+
+                                Xác nhận mật khẩu mới
+
+                            </label>
+
+                            <input
+                                id="xacNhanMatKhau"
+                                type="password"
+                                name="xacNhanMatKhau"
+                                [(ngModel)]="xacNhanMatKhau"
+                                autocomplete="new-password"
+                                required>
+
+                            @if (xacNhanMatKhau
+                                && matKhauMoi !== xacNhanMatKhau) {
+
+                                <small class="loi-du-lieu">
+
+                                    Mật khẩu xác nhận không khớp.
+
+                                </small>
+
+                            }
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            [disabled]="
+                                formMatKhau.invalid
+                                || matKhauMoi !== xacNhanMatKhau
+                                || dangXuLy()
+                            ">
+
+                            {{ dangXuLy()
+                                ? 'Đang xử lý...'
+                                : 'Đổi mật khẩu' }}
+
+                        </button>
+
+                    </form>
+
+                }
+
+                @if (thongBao()) {
+
+                    <div
+                        class="thong-bao-ca-nhan"
+                        [class.thanh-cong]="thanhCong()"
+                        [class.that-bai]="!thanhCong()"
+                        role="status">
+
+                        {{ thongBao() }}
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    } @else {
+
+        <p class="loi-du-lieu">
+
+            {{ thongBao() }}
+
+        </p>
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            (click)="taiThongTinCaNhan()">
+
+            Thử lại
+
+        </button>
+
+    }
+
+</section>

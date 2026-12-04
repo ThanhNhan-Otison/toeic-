@@ -1,0 +1,250 @@
+/* ==================================
+   TRANG HOC TU VUNG
+================================== */
+
+.trang-flashcard {
+    padding-top: 40px;
+    padding-bottom: 60px;
+    min-height: 70vh;
+}
+
+.lien-ket-quay-lai {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.lien-ket-quay-lai:hover {
+    text-decoration: underline;
+}
+
+.tieu-de-flashcard {
+    margin-bottom: 30px;
+}
+
+.tieu-de-flashcard h1 {
+    font-size: 32px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.tieu-de-flashcard p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* KHU VUC HOC TU VUNG */
+
+.khu-vuc-hoc-tu-vung {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.thong-tin-luot-hoc {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.thanh-tien-do {
+    height: 8px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.tien-do-hien-tai {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+
+/* THE TU VUNG */
+
+.the-tu-vung {
+    width: 100%;
+    min-height: 340px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 24px;
+    background: #ffffff;
+    border: 2px solid #dbeafe;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.08);
+    transition: background 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.the-tu-vung:hover {
+    background: #f8faff;
+}
+
+.the-tu-vung.mat-sau {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.nhan-mat-the {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.tu-tieng-anh {
+    font-size: 44px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.nghia-tieng-viet {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.phien-am {
+    font-size: 21px;
+    color: #64748b;
+}
+
+.vi-du {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.huong-dan-lat-the {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+
+/* DIEU KHIEN FLASHCARD */
+
+.dieu-khien-flashcard {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.trang-flashcard .btn-primary {
+    color: #ffffff;
+    background: #2563eb;
+    text-decoration: none;
+}
+
+.trang-flashcard .btn-primary:hover {
+    color: #ffffff;
+    background: #1d4ed8;
+}
+
+.trang-flashcard .btn-outline {
+    color: #2563eb;
+    background: #ffffff;
+    border: 1px solid #2563eb;
+    text-decoration: none;
+}
+
+.trang-flashcard .btn-outline:hover {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.trang-flashcard button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* HOAN THANH LUOT HOC */
+
+.hoan-thanh-flashcard {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    background: #eff6ff;
+    text-align: center;
+}
+
+.hoan-thanh-flashcard h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.hoan-thanh-flashcard p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.nut-hoan-thanh {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* THONG BAO */
+
+.thong-bao-flashcard {
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.thong-bao-flashcard p {
+    margin-bottom: 16px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .tieu-de-flashcard h1 {
+        font-size: 26px;
+    }
+
+    .the-tu-vung {
+        min-height: 280px;
+        padding: 24px 16px;
+    }
+
+    .tu-tieng-anh {
+        font-size: 32px;
+    }
+
+    .nghia-tieng-viet {
+        font-size: 28px;
+    }
+
+    .dieu-khien-flashcard {
+        flex-wrap: wrap;
+    }
+
+    .dieu-khien-flashcard .btn {
+        flex: 1;
+    }
+}
